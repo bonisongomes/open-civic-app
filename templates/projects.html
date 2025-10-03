@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ city }} Projects</h2>
+
+  <h4>Ongoing Projects</h4>
+  <table class="table table-bordered">
+    <thead><tr><th>ID</th><th>Name</th><th>Description</th></tr></thead>
+    <tbody>
+      {% for p in data.ongoing %}
+      <tr><td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.description }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4>Completed Projects</h4>
+  <table class="table table-bordered">
+    <thead><tr><th>ID</th><th>Name</th><th>Description</th></tr></thead>
+    <tbody>
+      {% for p in data.completed %}
+      <tr><td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.description }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

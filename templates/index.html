@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="mb-4">Welcome to the City Projects Portal</h1>
+  <p>Select a city to view its projects:</p>
+  <ul>
+    <li><a href="{{ url_for('show_projects', city='mumbai') }}">Mumbai</a></li>
+    <li><a href="{{ url_for('show_projects', city='delhi') }}">Delhi</a></li>
+  </ul>
+{% endblock %}

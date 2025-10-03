@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Report a Road Issue</h2>
+  <form method="POST" class="mb-4">
+    <div class="mb-3">
+      <label for="city" class="form-label">City</label>
+      <input type="text" class="form-control" name="city" required>
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" name="description" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Report Issue</button>
+  </form>
+
+  <h3>Reported Issues</h3>
+  <table class="table table-striped">
+    <thead><tr><th>ID</th><th>City</th><th>Description</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for issue in issues %}
+      <tr><td>{{ issue.id }}</td><td>{{ issue.city }}</td><td>{{ issue.description }}</td><td>{{ issue.status }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
